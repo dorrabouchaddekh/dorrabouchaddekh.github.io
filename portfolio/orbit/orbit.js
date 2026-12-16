@@ -39,16 +39,24 @@
     if (sel) fillTip(sel);
   }
 
-  /* ---------- portrait states (gaze) ---------- */
+  /* ---------- portrait states (gaze) ----------
+     Every pose is shifted so its eyes sit where the "center" eyes are; a wrapper then glides
+     to the chosen pose's own place. During a change the face stays aligned while the two
+     poses cross-fade, so it reads as a turn of the head rather than a cut. */
+  var pin = portrait.querySelector(".ox-pin") || portrait;
   var states = {};
   Object.keys(PORT.states).forEach(function (k) {
-    var src = PORT.states[k]; if (!src) return;
-    var img = portrait.querySelector('img[data-state="' + k + '"]');
+    var st = PORT.states[k]; if (!st || !st.src) return;
+    var img = pin.querySelector('img[data-state="' + k + '"]');
     if (!img) {
       img = document.createElement("img");
-      img.dataset.state = k; img.src = src; img.alt = ""; img.decoding = "async";
-      img.setAttribute("aria-hidden", "true"); portrait.appendChild(img);
+      img.dataset.state = k; img.alt = ""; img.decoding = "async";
+      img.setAttribute("aria-hidden", "true"); img.setAttribute("fetchpriority", "low");
+      if (st.small) { img.srcset = st.small + " 560w, " + st.src + " 960w"; img.sizes = "(max-width:700px) 80vw, 34vw"; }
+      img.src = st.src; pin.appendChild(img);
     }
+    var e = st.eye || [0, 0];
+    img.style.transform = "translate3d(" + (-e[0]) + "%," + (-e[1]) + "%,0)";
     states[k] = img;
   });
   var gazeNow = "center";
@@ -56,6 +64,8 @@
     if (!states[k]) k = "center";
     if (k === gazeNow) return;
     gazeNow = k; portrait.dataset.gaze = k;
+    var e = PORT.states[k].eye || [0, 0];
+    pin.style.transform = "translate3d(" + e[0] + "%," + e[1] + "%,0)";
     Object.keys(states).forEach(function (s) { states[s].classList.toggle("on", s === k); });
   }
   function gazeFor(it) {
@@ -63,9 +73,9 @@
     var r = portrait.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     var fx = r.left - sr.left + r.width * PORT.face.x, fy = r.top - sr.top + r.height * PORT.face.y;
     var dx = it.x - fx, dy = it.y - fy;
-    var h = Math.abs(dx) < r.width * 0.12 ? "" : dx < 0 ? "left" : "right";
-    var v = dy < -r.height * 0.12 ? "up" : dy > r.height * 0.18 ? "down" : "";
-    var tries = [v && h ? v + "-" + h : "", h, v ? v + (h ? "-" + h : "") : "", "center"];
+    var h = Math.abs(dx) < r.width * 0.1 ? "" : dx < 0 ? "left" : "right";
+    var v = dy < r.height * 0.06 ? "up" : (dy > r.height * 0.3 && Math.abs(dx) < r.width * 0.3) ? "down" : "";
+    var tries = [v === "up" && h ? "up-" + h : "", v === "down" ? "down" : "", h, v === "up" ? "up-right" : ""];
     for (var t = 0; t < tries.length; t++) if (tries[t] && states[tries[t]]) return tries[t];
     return "center";
   }
