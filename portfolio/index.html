@@ -23,6 +23,7 @@
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="orbit/orbit.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Dorra Bouchaddekh","jobTitle":"Product Engineer & Product Builder","address":{"@type":"PostalAddress","addressLocality":"Paris"},"sameAs":["https://www.linkedin.com/in/dorra-bouchaddekh-1729901a9"]}</script>
 </head>
 <body>
@@ -50,21 +51,32 @@
 
 <main id="main">
 <!-- HERO -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-l">
-      <p class="kick hero-in" data-fx="y:-40,o:-0.9"><span data-l="fr">Hello, moi c’est Dorra</span><span data-l="en">Hello, I’m Dorra</span> <span class="ast" aria-hidden="true">✳</span></p>
-      <h1 class="h1-split" data-fx="y:-110,s:-0.05,o:-0.85">
-        <span data-l="fr">J’aime autant construire le produit que décider de ce qu’il peut <em>devenir</em>.</span>
-        <span data-l="en">I enjoy building the product as much as deciding what it can <em>become</em>.</span>
-      </h1>
-      <div class="hero-foot" data-fx="y:-180,o:-1">
-        <p class="sub hero-in"><span class="role-line">Product Engineer &amp; Product Builder</span><span data-l="fr">Ingénieure en informatique, je combine développement, design et réflexion produit pour donner vie à des expériences digitales, avec une attention particulière aux usages, aux détails et à l’impact.</span><span data-l="en">Computer engineer combining development, design and product thinking to bring digital experiences to life, with close attention to usage, details and impact.</span></p>
-        <div class="ctas hero-in">
-          <a class="btn wine" href="#work"><span data-l="fr">Voir mes projets</span><span data-l="en">See my work</span> <span class="arr" aria-hidden="true">→</span></a>
-          <a class="ulink" href="#contact"><span data-l="fr">Me contacter</span><span data-l="en">Contact me</span></a>
-        </div>
+<section class="hero hero-orbit" id="top">
+  <div class="wrap ho-grid">
+    <div class="ho-intro" data-fx="y:-70,o:-0.8">
+      <p class="ho-hello hand hero-in"><span data-l="fr">Hello, moi c’est</span><span data-l="en">Hello, I’m</span></p>
+      <h1 class="ho-name hero-in">Dorra<span class="dot">.</span></h1>
+      <p class="ho-role hero-in">Product Engineer &amp; Product Builder</p>
+      <p class="ho-text hero-in"><span data-l="fr">Ingénieure en informatique, créative et curieuse, j’aime comprendre, imaginer et construire des produits digitaux.</span><span data-l="en">Computer engineer, creative and curious: I love understanding, imagining and building digital products.</span></p>
+      <div class="ctas hero-in">
+        <a class="btn wine" href="#work"><span data-l="fr">Découvrir mes projets</span><span data-l="en">Explore my projects</span> <span class="arr" aria-hidden="true">→</span></a>
       </div>
+    </div>
+    <div class="orbit-x" data-orbit role="group" aria-label="Mon univers / My universe">
+      <p class="ho-note hand" aria-hidden="true"><span data-l="fr">Un petit aperçu de mon univers</span><span data-l="en">A small glimpse of my universe</span> <span class="ast">✳</span>
+        <svg viewBox="0 0 90 60"><path d="M4 8c26-4 52 6 64 26 4 7 6 13 6 20"/><path d="M64 46l10 10 6-14"/></svg></p>
+      <div class="ox-stage">
+        <span class="ox-disc" aria-hidden="true"></span><span class="ox-sun" aria-hidden="true"></span>
+        <svg class="ox-arc ox-arc-back" aria-hidden="true"><path/></svg>
+        <div class="ox-portrait" data-gaze="center">
+          <img data-state="center" class="on" src="img/portrait/dorra-center.webp" srcset="img/portrait/dorra-center-640.webp 512w, img/portrait/dorra-center.webp 960w" sizes="(max-width:700px) 80vw, 34vw" width="960" height="1200" alt="Portrait de Dorra Bouchaddekh en blazer bordeaux / Portrait of Dorra Bouchaddekh in a burgundy blazer" fetchpriority="high">
+        </div>
+        <svg class="ox-arc ox-arc-front" aria-hidden="true"><path/></svg>
+        <ul class="ox-items" aria-label="12 facettes / 12 facets"></ul>
+        <div class="ox-tip" id="oxTip" role="tooltip"><b class="ox-tip-t"></b><span class="ox-tip-d"></span><button type="button" class="ox-tip-l" hidden></button></div>
+      </div>
+      <p class="ox-hint" aria-hidden="true"><span data-l="fr">Survolez ou touchez un objet</span><span data-l="en">Hover or tap an object</span></p>
+      <p class="ox-live sr" aria-live="polite"></p>
     </div>
   </div>
   <div class="hero-strip" aria-hidden="true"><span><b data-fx="x:-140">PRODUCT</b></span><span><b data-fx="x:0,s:0.15">DESIGN</b></span><span><b data-fx="x:140">ENGINEERING</b></span></div>
@@ -81,14 +93,6 @@
       <p><span data-l="fr">Le design est venu en premier : graphiste en freelance, puis formatrice UX/UI pendant plus de deux ans. Ce double regard me sert tous les jours : je sais pourquoi on construit quelque chose, et comment le construire.</span><span data-l="en">Design came first: freelance graphic designer, then UX/UI instructor for over two years. That double view helps me every day: I know why we build something, and how to build it.</span></p>
       <p><span data-l="fr">L’IA fait partie de ma façon de travailler, des premières maquettes jusqu’au code. Je cherche un poste de Product Engineer ou Product Builder, dans une équipe où produit, design et code avancent ensemble.</span><span data-l="en">AI is part of how I work, from first mockups to code. I’m looking for a Product Engineer or Product Builder role, in a team where product, design and code move forward together.</span></p>
       <a class="ulink" href="#journey"><span data-l="fr">Mon parcours</span><span data-l="en">My journey</span> <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="about-photo hero-r rv">
-      <div class="blk-wine" aria-hidden="true" data-fx="y:-90"></div>
-      <div class="blk-powder" aria-hidden="true" data-fx="y:110"></div>
-      <span class="cross" aria-hidden="true" data-fx="y:-160,r:90"></span>
-      <img class="hero-photo" data-fx="y:-40,s:0.06" src="img/dorra-cut.webp" srcset="img/dorra-cut-640.webp 512w, img/dorra-cut.webp 960w" sizes="(max-width:600px) 100vw, 40vw" width="960" height="1200" alt="Portrait de Dorra Bouchaddekh" data-alt-fr="Portrait de Dorra Bouchaddekh" data-alt-en="Portrait of Dorra Bouchaddekh">
-      <span class="vlabel" aria-hidden="true" data-fx="y:60">PRODUCT · DESIGN · CODE</span>
-      <div class="squares" aria-hidden="true" data-fx="y:-70"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="mono-blk rv" aria-hidden="true"><b data-fx="y:-80,s:0.12">DB</b><i></i><i></i><i></i></div>
   </div>
@@ -533,6 +537,8 @@
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/lenis.min.js"></script>
+<script src="orbit/objects.js" defer></script>
+<script src="orbit/orbit.js" defer></script>
 <script src="main.js"></script>
 </body>
 </html>
