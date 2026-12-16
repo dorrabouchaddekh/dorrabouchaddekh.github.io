@@ -84,20 +84,7 @@
     return states[k] ? k : (k.indexOf("up-") === 0 && states[k.slice(3)] ? k.slice(3) : "center");
   }
   function gazeFor(it) { return it ? poseFor(it.x, it.y) : "center"; }
-  // the cursor, anywhere on the hero: a short settle time avoids flicker between two poses
-  var cursorPose = "center", pendPose = "", pendT = 0;
-  function cursorTo(k) {
-    if (k === pendPose) return;
-    pendPose = k; clearTimeout(pendT);
-    pendT = setTimeout(function () { cursorPose = k; if (!sel) setGaze(k); }, 110);
-  }
-  var heroEl = root.closest("section") || root;
-  heroEl.addEventListener("pointermove", function (e) {
-    if (e.pointerType !== "mouse") return;
-    var sr = stage.getBoundingClientRect();
-    cursorTo(poseFor(e.clientX - sr.left, e.clientY - sr.top));
-  }, { passive: true });
-  heroEl.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") cursorTo("center"); });
+  var cursorPose = "center";              // gaze only follows the hovered object (her choice, 16/12)
 
   /* ---------- geometry ---------- */
   var G = {};
