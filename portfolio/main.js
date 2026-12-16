@@ -236,13 +236,23 @@
     zOrder = "";
     var svg = stage.querySelector(".ribbon-path"); if (svg) svg.remove();
   }
+  var stackIO = null;
+  function watchStack() {
+    if (stackIO || !("IntersectionObserver" in window)) { if (!stackIO) cards.forEach(function (c) { c.classList.add("in"); }); return; }
+    stackIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); stackIO.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    cards.forEach(function (c) { stackIO.observe(c); });
+  }
   function setMode() {
-    var m = reduceM.matches ? "static" : wideQ.matches ? "ribbon" : "swipe";
+    var m = reduceM.matches ? "static" : wideQ.matches ? "ribbon" : "stack";
     if (m === mode) { measure(); return; }
     mode = m; clearInline();
     space.classList.toggle("static-orbit", m === "static");
     space.classList.toggle("ribbon", m === "ribbon");
     space.classList.toggle("swipe", m === "swipe");
+    space.classList.toggle("stack", m === "stack");
+    if (m === "stack") watchStack();
     swT = cards.map(function () { return 0; });
     measure();
     swC = swT.slice();
