@@ -26,7 +26,7 @@
     var b = document.createElement("button");
     b.type = "button"; b.className = "ox-obj"; b.dataset.key = o.key;
     b.setAttribute("aria-describedby", "oxTip");
-    b.innerHTML = '<span class="ox-float"><span class="ox-art">' + DRAW[o.key] + '</span></span><span class="ox-shadow" aria-hidden="true"></span>';
+    b.innerHTML = '<span class="ox-float"><span class="ox-tile">' + DRAW[o.key] + '<span class="ox-lab"></span></span></span><span class="ox-shadow" aria-hidden="true"></span>';
     li.appendChild(b); list.appendChild(li);
     return { o: o, li: li, b: b, fl: b.firstChild, sh: b.lastChild, i: i,
              phase: i * 1.7, em: 0, dim: 0, enter: 0, x: 0, y: 0, s: 1 };
@@ -34,6 +34,7 @@
   function labelAll() {
     var L = lang();
     items.forEach(function (it) {
+      it.b.querySelector(".ox-lab").textContent = (it.o.s || it.o.t)[L];
       it.b.setAttribute("aria-label", it.o.t[L] + (it.o.link ? (L === "fr" ? " (ouvre le lien)" : " (opens link)") : ""));
     });
     if (sel) fillTip(sel);
@@ -92,9 +93,9 @@
     var w = stage.clientWidth, h = stage.clientHeight;
     var narrow = w < 560;
     G.w = w; G.h = h;
-    G.cx = w * 0.5; G.cy = h * (narrow ? 0.6 : 0.58);
-    G.rx = w * (narrow ? 0.43 : 0.45); G.ry = h * (narrow ? 0.12 : 0.13);
-    G.tilt = -7 * Math.PI / 180;
+    G.cx = w * 0.5; G.cy = h * (narrow ? 0.55 : 0.52);
+    G.rx = w * (narrow ? 0.44 : 0.47); G.ry = h * (narrow ? 0.27 : 0.3);
+    G.tilt = -11 * Math.PI / 180;
     G.size = parseFloat(getComputedStyle(root).getPropertyValue("--obj")) || 76;
     // orbit line: back half behind the portrait, front half in front of it
     var pts = function (from, to) {
