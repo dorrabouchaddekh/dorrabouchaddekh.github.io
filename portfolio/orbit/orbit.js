@@ -68,17 +68,31 @@
     pin.style.transform = "translate3d(" + e[0] + "%," + e[1] + "%,0)";
     Object.keys(states).forEach(function (s) { states[s].classList.toggle("on", s === k); });
   }
-  function gazeFor(it) {
-    if (!it) return "center";
+  // which pose looks toward a point (stage coordinates), by angle around the eyes
+  function poseFor(px, py) {
     var r = portrait.getBoundingClientRect(), sr = stage.getBoundingClientRect();
     var fx = r.left - sr.left + r.width * PORT.face.x, fy = r.top - sr.top + r.height * PORT.face.y;
-    var dx = it.x - fx, dy = it.y - fy;
-    var h = Math.abs(dx) < r.width * 0.1 ? "" : dx < 0 ? "left" : "right";
-    var v = dy < r.height * 0.06 ? "up" : (dy > r.height * 0.3 && Math.abs(dx) < r.width * 0.3) ? "down" : "";
-    var tries = [v === "up" && h ? "up-" + h : "", v === "down" ? "down" : "", h, v === "up" ? "up-right" : ""];
-    for (var t = 0; t < tries.length; t++) if (tries[t] && states[tries[t]]) return tries[t];
-    return "center";
+    var dx = px - fx, dy = py - fy;
+    if (Math.hypot(dx, dy) < r.width * 0.16) return "center";
+    var ang = Math.atan2(dy, dx) * 180 / Math.PI;        // 0 = right, 90 = down
+    var k = ang > -30 && ang <= 60 ? "right" : ang > 60 && ang <= 120 ? "down" : ang > 120 || ang <= -150 ? "left" : ang > -150 && ang <= -90 ? "up-left" : "up-right";
+    return states[k] ? k : (k.indexOf("up-") === 0 && states[k.slice(3)] ? k.slice(3) : "center");
   }
+  function gazeFor(it) { return it ? poseFor(it.x, it.y) : "center"; }
+  // the cursor, anywhere on the hero: a short settle time avoids flicker between two poses
+  var cursorPose = "center", pendPose = "", pendT = 0;
+  function cursorTo(k) {
+    if (k === pendPose) return;
+    pendPose = k; clearTimeout(pendT);
+    pendT = setTimeout(function () { cursorPose = k; if (!sel) setGaze(k); }, 110);
+  }
+  var heroEl = root.closest("section") || root;
+  heroEl.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse") return;
+    var sr = stage.getBoundingClientRect();
+    cursorTo(poseFor(e.clientX - sr.left, e.clientY - sr.top));
+  }, { passive: true });
+  heroEl.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") cursorTo("center"); });
 
   /* ---------- geometry ---------- */
   var G = {};
@@ -193,7 +207,7 @@
     } else {
       tip.classList.remove("on");
     }
-    setGaze(gazeFor(it));
+    setGaze(it ? gazeFor(it) : cursorPose);
     kick();
   }
   function go(it) {
