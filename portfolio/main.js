@@ -5,8 +5,8 @@
   var EMAIL = "bouchaddekhdora@gmail.com";
 
   var META = {
-    fr: { title: "Dorra Bouchaddekh · Product Engineer & Product Builder", desc: "Dorra Bouchaddekh, Product Engineer & Product Builder à Paris. Le produit dans son ensemble, jusque dans ses moindres détails : product, design et engineering, sur Android, iOS et Web.", copied: "Adresse copiée", menu: "Menu", close: "Fermer" },
-    en: { title: "Dorra Bouchaddekh · Product Engineer & Product Builder", desc: "Dorra Bouchaddekh, Product Engineer & Product Builder in Paris. The whole product, down to the smallest details: product, design and engineering, on Android, iOS and Web.", copied: "Email copied", menu: "Menu", close: "Close" }
+    fr: { title: "Dorra Bouchaddekh · Product Engineer & Product Builder", desc: "Dorra Bouchaddekh, Product Engineer & Product Builder à Paris. J’aime autant construire le produit que décider de ce qu’il peut devenir. Product, design et engineering, sur Android, iOS et Web.", copied: "Adresse copiée", menu: "Menu", close: "Fermer" },
+    en: { title: "Dorra Bouchaddekh · Product Engineer & Product Builder", desc: "Dorra Bouchaddekh, Product Engineer & Product Builder in Paris. I enjoy building the product as much as deciding what it can become. Product, design and engineering, on Android, iOS and Web.", copied: "Email copied", menu: "Menu", close: "Close" }
   };
 
   /* hex maps */
