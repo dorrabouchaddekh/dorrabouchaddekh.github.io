@@ -46,7 +46,8 @@
   var pin = portrait.querySelector(".ox-pin") || portrait;
   var states = {};
   Object.keys(PORT.states).forEach(function (k) {
-    var st = PORT.states[k]; if (!st || !st.src) return;
+    var st = PORT.states[k]; if (typeof st === "string") st = { src: st, eye: [0, 0] }; if (!st || !st.src) return;
+    PORT.states[k] = st;
     var img = pin.querySelector('img[data-state="' + k + '"]');
     if (!img) {
       img = document.createElement("img");
@@ -59,6 +60,10 @@
     img.style.transform = "translate3d(" + (-e[0]) + "%," + (-e[1]) + "%,0)";
     states[k] = img;
   });
+  // load and decode every pose up front (after the entrance), so no change waits on the network
+  setTimeout(function () {
+    Object.keys(states).forEach(function (k) { var im = states[k]; if (im.decode) im.decode().catch(function () {}); });
+  }, 600);
   var gazeNow = "center";
   function setGaze(k) {
     if (!states[k]) k = "center";
