@@ -144,10 +144,10 @@
     face: { x: 0.554, y: 0.315 },          // eyes in the "center" pose, as a fraction of the image
     states: {
       center:     { src: "img/portrait/dorra-center.webp",   small: "img/portrait/dorra-center-560.webp",   eye: [0, 0] },
-      left:       { src: "img/portrait/dorra-left.webp",     small: "img/portrait/dorra-left-560.webp",     eye: [3.83, 1.28] },
-      right:      { src: "img/portrait/dorra-right.webp",    small: "img/portrait/dorra-right-560.webp",    eye: [-3.3, 0.29] },
-      "up-left":  { src: "img/portrait/dorra-up-left.webp",  small: "img/portrait/dorra-up-left-560.webp",  eye: [-2.85, -1.71] },
-      "up-right": { src: "img/portrait/dorra-up-right.webp", small: "img/portrait/dorra-up-right-560.webp", eye: [3.12, -2.14] },
+      left:       { src: "img/portrait/dorra-right.webp",    small: "img/portrait/dorra-right-560.webp",    eye: [-3.3, 0.29] },
+      right:      { src: "img/portrait/dorra-left.webp",     small: "img/portrait/dorra-left-560.webp",     eye: [3.83, 1.28] },
+      "up-left":  { src: "img/portrait/dorra-up-right.webp", small: "img/portrait/dorra-up-right-560.webp", eye: [3.12, -2.14] },
+      "up-right": { src: "img/portrait/dorra-up-left.webp",  small: "img/portrait/dorra-up-left-560.webp",  eye: [-2.85, -1.71] },
       down:       { src: "img/portrait/dorra-down.webp",     small: "img/portrait/dorra-down-560.webp",     eye: [-3.3, 2.14] }
     }
   };
