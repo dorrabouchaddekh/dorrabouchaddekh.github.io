@@ -719,3 +719,6 @@ html[lang="fr"] .h1-split > [data-l="en"],html[lang="en"] .h1-split > [data-l="f
 .stack .h3t{font-size:28px}
 .stack .cat{white-space:normal;text-align:left}
 .stack .edge-arrow,.stack .orbit-ctrl,.stack .orbit-hint,.stack .blob{display:none}
+.hero .kick .ast{color:var(--wine);display:inline-block;margin-left:2px}
+.hero .kick{text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:600px){.hero-strip span{letter-spacing:0;font-size:15px}}
